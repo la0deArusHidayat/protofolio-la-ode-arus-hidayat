@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="mediaqueries.css" />
+    <!-- Font Awesome & Devicon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  </head>
+
+  <style>
+  /* ===== SECTION STYLE ===== */
+
+      .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 25px;
+    justify-items: center;
+    margin-top: 30px;
+  }
+
+  .skill-card {
+    background: #fafafa;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    padding: 25px 10px;
+    transition: 0.3s ease;
+    width: 120px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  }
+
+  .skill-card:hover {
+    background: #f0f7ff;
+    transform: translateY(-5px);
+    border-color: #0d6efd;
+  }
+
+  .skill-card i {
+    font-size: 38px;
+    margin-bottom: 10px;
+  }
+
+  .skill-card p {
+    font-size: 0.9rem;
+    margin: 0;
+    color: #333;
+  }
+
+  .soft-skills {
+    list-style: none;
+    padding: 0;
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px;
+    justify-items: center;
+    color: #444;
+  }
+
+  .soft-skills li {
+    font-size: 1rem;
+  }
+
+  .soft-skills i {
+    color: #0d6efd;
+    margin-right: 8px;
+  }
+
+  
+  #certificates {
+    padding: 80px 10%;
+    background-color: #fafafa;
+    text-align: center;
+  }
+
+  #certificates .title {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: #333;
+  }
+
+  .certificate-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+  }
+
+  .certificate-card {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .certificate-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  .certificate-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+  }
+
+  .certificate-card h2 {
+    font-size: 1.1rem;
+    color: #222;
+    margin-bottom: 10px;
+  }
+
+  .certificate-desc {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    #certificates {
+      padding: 60px 5%;
+    }
+
+    .certificate-card h2 {
+      font-size: 1rem;
+    }
+
+    .certificate-desc {
+      font-size: 0.9rem;
+    }
+
+    .certificate-img {
+      height: 150px;
+    }
+  }
+
+  #projects {
+    text-align: center;
+    background-color: #fff;
+    padding: 80px 10%;
+  }
+
+  #projects .title {
+    color: #000;
+    font-weight: 700;
+    font-size: 2.5rem;
+  }
+
+  #projects .section__text__p1 {
+    color: #666;
+    font-size: 1rem;
+    margin-bottom: 10px;
+  }
+
+  .about-containers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+  }
+
+  .details-container {
+    background: #f8f9fc;
+    border: 1px solid #e5e5e5;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    transition: 0.3s ease;
+    padding: 20px;
+  }
+
+  .details-container:hover {
+    transform: translateY(-5px);
+    border-color: #0d6efd;
+  }
+
+  .project-img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 15px;
+  }
+
+  .project-title {
+    color: #1a1a1a;
+    font-weight: 600;
+    margin: 10px 0;
+  }
+
+  .project-desc {
+    color: #444;
+    font-size: 0.95rem;
+    text-align: justify;
+  }
+
+  .tech-stack {
+    font-size: 0.9rem;
+    color: #333;
+    margin-top: 10px;
+  }
+
+  .btn-container {
+    margin-top: 15px;
+  }
+
+  .project-btn {
+    background-color: #0d6efd;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .project-btn:hover {
+    background-color: #0056d2;
+  }
+
+  @media (max-width: 768px) {
+    .about-containers {
+      grid-template-columns: 1fr;
+    }
+    .project-desc {
+      font-size: 0.9rem;
+    }
+  }
+
+  
+</style>
+
+  <body>
+    <nav id="desktop-nav">
+      <div class="logo">La Ode Arus Hidayat</div>
+      <div>
+          <ul class="nav-links">
+            <li><a href="#about">Tentang</a></li>
+            <li><a href="#experience">Pengalaman</a></li>
+            <li><a href="#projects">Proyek</a></li>
+            <li><a href="#skills">Keahlian</a></li>
+            <li><a href="#certificates">Sertifikat</a></li>
+            <li><a href="#contact">Kontak</a></li>
+          </ul>
+      </div>
+    </nav>
+    <nav id="hamburger-nav">
+      <div class="logo">La Ode Arus</div>
+      <div class="hamburger-menu">
+        <div class="hamburger-icon" onclick="toggleMenu()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="menu-links">
+          <li><a href="#about" onclick="toggleMenu()">About</a></li>
+          <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
+          <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
+          <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+        </div>
+      </div>
+    </nav>
+    <section id="profile">
+      <div class="section__pic-container">
+        <img src="./assets/profile-picc.png" alt="John Doe profile picture" />
+      </div>
+      <div class="section__text">
+        <p class="section__text__p1">Halo, saya  </p>
+        <h1 class="title">La Ode Arus Hidayat</h1>
+        <p class="section__text__p2">Junior Web Developer </p>
+        <div class="btn-container">
+          <button
+            class="btn btn-color-2"
+            onclick="window.open('./assets/Informatka_La Ode Arus Hidayat.pdf')"
+          >
+            Download CV
+          </button>
+          <button class="btn btn-color-1" onclick="location.href='./#contact'">
+            Contact Info
+          </button>
+        </div>
+        <div id="socials-container">
+          <img
+            src="./assets/linkedin.png"
+            alt="My LinkedIn profile"
+            class="icon"
+            onclick="location.href='https://www.linkedin.com/in/ldarush/'"
+          />
+          <img
+            src="./assets/github.png"
+            alt="My Github profile"
+            class="icon"
+            onclick="location.href='https://github.com/la0deArusHidayat/'"
+          />
+        </div>
+      </div>
+    </section>
+
+<section id="about">
+  <p class="section__text__p1">Kenali Lebih Dekat</p>
+  <h1 class="title">Tentang Saya</h1>
+
+  <div class="section-container">
+    <!-- Foto Profil -->
+    <div class="section__pic-container">
+      <img
+        src="./assets/about-picc.png"
+        alt="Foto Profil La Ode Arus Hidayat"
+        class="about-pic"
+      />
+    </div>
+
+    <!-- Detail Informasi -->
+    <div class="about-details-container">
+      <div class="about-containers">
+        <!-- Pengalaman -->
+        <div class="details-container">
+          <img
+            src="./assets/experience.png"
+            alt="Ikon Pengalaman"
+            class="icon"
+          />
+          <h3>Pengalaman</h3>
+          <p>Proyek Selama Kuliah<br />Pengembangan Web</p>
+        </div>
+
+        <!-- Pendidikan -->
+        <div class="details-container">
+          <img
+            src="./assets/education.png"
+            alt="Ikon Pendidikan"
+            class="icon"
+          />
+          <h3>Pendidikan</h3>
+          <p>Sarjana Komputer<br />Universitas Jenderal Achmad Yani Yogyakarta</p>
+        </div>
+      </div>
+
+      <!-- Deskripsi Diri -->
+      <div class="text-container">
+          <p>
+            Saya adalah lulusan <strong>Program Studi Informatika</strong> dari 
+            <strong>Universitas Jenderal Achmad Yani Yogyakarta</strong> dengan minat tinggi pada 
+            bidang <strong>pengembangan perangkat lunak</strong> dan <strong>teknologi informasi</strong>. 
+            Saya menguasai <strong>HTML, CSS, JavaScript dasar</strong>, serta bahasa pemrograman 
+            <strong>Python</strong> dengan framework <strong>Flask</strong> dan <strong>Django</strong>.
+            <br /><br />
+            Selama masa studi, saya aktif mengerjakan berbagai proyek berbasis web, 
+            seperti <strong>Web Rental Mobil Online</strong> menggunakan Django, 
+            <strong>Portal Akademik Sederhana</strong> menggunakan Flask, serta 
+            <strong>Web Penyewaan Pakaian Adat</strong> di Toko Baju Bodo Kendari 
+            yang dikembangkan sebagai proyek tugas akhir. 
+            Selain itu, saya juga berkontribusi dalam pengembangan 
+            <strong>Sistem Pengaduan Masyarakat Kabupaten Muna</strong> 
+            saat magang di Dinas Komunikasi dan Informatika.
+            <br /><br />
+            Saya memiliki pengalaman mengikuti <strong>Bangkit Academy by Google, Gojek, Tokopedia, dan Traveloka</strong> 
+            dengan jalur pembelajaran <strong>Cloud Computing</strong> dan berhasil lulus dengan predikat 
+            <em>Lulusan Terbaik</em>. Program tersebut memperluas pemahaman saya tentang 
+            komputasi awan serta penerapannya pada pengembangan sistem modern.
+            <br /><br />
+            Selain kemampuan teknis, saya juga memiliki keterampilan desain grafis menggunakan 
+            <strong>Canva</strong>, komunikasi yang baik, serta kemampuan bekerja sama dalam tim 
+            melalui berbagai pengalaman organisasi seperti <strong>BEM UNJAYA</strong> dan 
+            <strong>UKM POTRAIT</strong>. 
+            Saya berkomitmen untuk terus belajar dan berkembang dalam menciptakan solusi digital 
+            yang inovatif, efisien, dan berdampak positif bagi pengguna.
+          </p>
+      </div>
+    </div>
+  </div>
+
+  <img
+    src="./assets/arrow.png"
+    alt="Ikon Panah"
+    class="icon arrow"
+    onclick="location.href='./#experience'"
+  />
+</section>
+
+    
+<section id="experience">
+  <p class="section__text__p1">Jelajahi</p>
+  <h1 class="title">Pengalaman Saya</h1>
+
+  <div class="experience-details-container">
+
+    <!-- ================= ORGANISASI ================= -->
+    <div class="about-containers">
+      <div class="details-container">
+        <h2 class="experience-sub-title">
+          <i class="fas fa-users icon"></i>
+          Pengalaman Organisasi
+        </h2>
+
+        <div class="organization-grid">
+
+          <!-- BEM UNJAYA -->
+          <article class="exp-card">
+            <div class="exp-icon"><i class="fas fa-university"></i></div>
+            <div>
+              <h3>BEM UNJAYA</h3>
+              <p class="role">Menteri Koordinator Ekonomi Kreatif</p>
+              <p class="duration">
+                <i class="fas fa-calendar-check icon"></i> Januari 2022 – Desember 2023
+              </p>
+              <p class="desc">
+                Menyusun proposal kerja sama dan laporan keuangan kegiatan kampus.
+                Mengelola administrasi sponsorship dan pendanaan unit usaha BEM.
+              </p>
+            </div>
+          </article>
+
+          <!-- BEM FTTI UNJAYA -->
+          <article class="exp-card">
+            <div class="exp-icon"><i class="fas fa-laptop-code"></i></div>
+            <div>
+              <h3>BEM FTTI UNJAYA</h3>
+              <p class="role">Staff Infokom (Informasi dan Komunikasi)</p>
+              <p class="duration">
+                <i class="fas fa-calendar-check icon"></i> Oktober 2023 – Juli 2024
+              </p>
+              <p class="desc">
+                Mengatur dokumentasi dan publikasi kegiatan organisasi melalui sistem digital.
+                Berkoordinasi antar tim untuk keperluan data dan laporan kegiatan.
+              </p>
+            </div>
+          </article>
+
+          <!-- SENYUM DESA -->
+          <article class="exp-card">
+            <div class="exp-icon"><i class="fas fa-hand-holding-heart"></i></div>
+            <div>
+              <h3>Senyum Desa Wilayah Yogyakarta</h3>
+              <p class="role">Divisi Informasi dan Komunikasi</p>
+              <p class="duration">
+                <i class="fas fa-calendar-check icon"></i> Januari 2025 – Juni 2025
+              </p>
+              <p class="desc">
+                Mengatur dokumentasi dan publikasi kegiatan organisasi melalui sistem digital.
+                Berkoordinasi antar tim untuk keperluan data dan laporan kegiatan.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PEKERJAAN & MAGANG ================= -->
+    <div class="about-containers">
+      <div class="details-container">
+        <h2 class="experience-sub-title">
+          <i class="fas fa-briefcase icon"></i>
+          Pengalaman Magang & Pekerjaan
+        </h2>
+
+        <div class="organization-grid">
+
+          <!-- DISKOMINFO -->
+          <article class="exp-card">
+            <div class="exp-icon"><i class="fas fa-network-wired"></i></div>
+            <div>
+              <h3>Diskominfo Kabupaten Muna</h3>
+              <p class="role">Web Developer Intern</p>
+              <p class="duration">
+                <i class="fas fa-calendar-check icon"></i> 22 Juli – 23 Agustus 2024
+              </p>
+              <p class="desc">
+                Mendukung kegiatan dokumentasi dan administrasi proyek sistem pengaduan masyarakat berbasis web.
+                Membuat laporan kemajuan proyek serta mengelola arsip digital secara sistematis.
+              </p>
+            </div>
+          </article>
+
+          <!-- PERPUSTAKAAN UNJAYA -->
+          <article class="exp-card">
+            <div class="exp-icon"><i class="fas fa-book-reader"></i></div>
+            <div>
+              <h3>Perpustakaan Universitas Jenderal Achmad Yani Yogyakarta</h3>
+              <p class="role">Staf Layanan Perpustakaan</p>
+              <p class="duration">
+                <i class="fas fa-calendar-check icon"></i> April – September 2025
+              </p>
+              <p class="desc">
+                Mengelola administrasi peminjaman, pengembalian, dan inventaris buku.
+                Melakukan pendataan digital jurnal, skripsi, dan repository kampus.
+              </p>
+            </div>
+          </article>
+
+          <!-- AGUNG JAYA JOGJA -->
+          <article class="exp-card">
+            <div class="exp-icon"><i class="fas fa-pen-nib"></i></div>
+            <div>
+              <h3>Agung Jaya Jogja</h3>
+              <p class="role">Graphic Designer (Freelance)</p>
+              <p class="duration">
+                <i class="fas fa-calendar-check icon"></i> November 2023 – Mei 2024
+              </p>
+              <p class="desc">
+                Mendesain dan memberi watermark pada produk digital untuk keperluan promosi.
+                Membuat konten visual promosi dan menyusun file desain sesuai identitas merek.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <i class="fas fa-arrow-down icon arrow" onclick="location.href='./#projects'"></i>
+</section>
+
+
+
+<section id="projects">
+  <p class="section__text__p1">Proyek Terbaru Saya</p>
+  <h1 class="title">Projects</h1>
+
+  <div class="experience-details-container">
+    <div class="about-containers">
+
+      <!-- ========== PROJECT 1 ========== -->
+      <div class="details-container color-container">
+        <div class="article-container">
+          <img src="./assets/project-1.png" alt="Sistem Informasi Penyewaan Pakaian Adat" class="project-img" />
+        </div>
+        <h2 class="experience-sub-title project-title">Sistem Informasi Penyewaan Pakaian Adat</h2>
+        <p class="project-desc">
+          Proyek skripsi yang dikembangkan untuk Toko Baju Bodo Kendari dengan tujuan mempermudah pelanggan melakukan penyewaan pakaian adat secara online. Sistem memiliki fitur manajemen pelanggan, katalog baju, transaksi pemesanan, dan chatbot berbasis NLP.
+        </p>
+        <p class="tech-stack"><strong>Teknologi:</strong> Python, Django, MySQL, HTML, CSS, JavaScript, NLP Chatbot</p>
+        <div class="btn-container">
+          <button class="btn btn-color-2 project-btn" onclick="location.href='project_satu.html'">
+            Detail Proyek
+          </button>
+        </div>
+      </div>
+
+      <!-- ========== PROJECT 2 ========== -->
+      <div class="details-container color-container">
+        <div class="article-container">
+          <img src="./assets/project-2.png" alt="FinTrack – Aplikasi Pencatatan Keuangan Pribadi" class="project-img" />
+        </div>
+        <h2 class="experience-sub-title project-title">FinTrack – Aplikasi Pencatatan Keuangan Pribadi</h2>
+        <p class="project-desc">
+          Aplikasi web untuk mencatat pemasukan dan pengeluaran harian dengan laporan keuangan interaktif menggunakan grafik. Dikembangkan untuk memperdalam pemahaman tentang manajemen data dan desain UI/UX.
+        </p>
+        <p class="tech-stack"><strong>Teknologi:</strong> Python, Django, HTML, CSS, JavaScript, Chart.js, SQLite</p>
+        <div class="btn-container">
+          <button class="btn btn-color-2 project-btn" onclick="location.href='project_dua.html'">
+            Detail Proyek
+          </button>
+        </div>
+      </div>
+
+      <!-- ========== PROJECT 3 ========== -->
+      <div class="details-container color-container">
+        <div class="article-container">
+          <img src="./assets/project-3.png" alt="Analisis Sentimen Pelanggan House of Cuff" class="project-img" />
+        </div>
+        <h2 class="experience-sub-title project-title">Analisis Sentimen Pelanggan House of Cuff</h2>
+        <p class="project-desc">
+          Penelitian akademik yang menganalisis ulasan pelanggan di Tokopedia menggunakan Machine Learning dan NLP. Model Naïve Bayes dengan TF-IDF mencapai akurasi 95,49%.
+        </p>
+        <p class="tech-stack"><strong>Teknologi:</strong> Python, Naïve Bayes, TF-IDF, NLP, Scikit-learn, Pandas</p>
+        <div class="btn-container">
+          <button class="btn btn-color-2 project-btn" onclick="location.href='project_tiga.html'">
+            Detail Proyek
+          </button>
+        </div>
+      </div>
+
+      <!-- ========== PROJECT 4 ========== -->
+      <div class="details-container color-container">
+        <div class="article-container">
+          <img src="./assets/project-4.png" alt="Ngoplos – Aplikasi Pencarian Tempat Nongkrong" class="project-img" />
+        </div>
+        <h2 class="experience-sub-title project-title">Ngoplos – Aplikasi Pencarian Tempat Nongkrong</h2>
+        <p class="project-desc">
+          Aplikasi web untuk mencari café terdekat lengkap dengan rating, alamat, dan fasilitas. Admin dapat mengelola data café, pengguna bisa mencari tempat dengan fitur pencarian interaktif.
+        </p>
+        <p class="tech-stack"><strong>Teknologi:</strong> Python, Flask, HTML, CSS, JavaScript, SQLite</p>
+        <div class="btn-container">
+          <button class="btn btn-color-2 project-btn" onclick="location.href='project_empat.html'">
+            Detail Proyek
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <img src="./assets/arrow.png" alt="Arrow icon" class="icon arrow" onclick="location.href='./#skills'" />
+</section>
+
+
+<section id="skills" style="background:#fff; padding:80px 10%; text-align:center;">
+  <p class="section__text__p1" style="color:#666; font-size:1rem;">Lihat Keahlian Saya</p>
+  <h1 class="title" style="color:#000; font-size:2.5rem; font-weight:700;">Keahlian</h1>
+
+  <!-- ======= KEAHLIAN TEKNIS ======= -->
+  <h2 class="sub-title" style="color:#1a1a1a; margin-top:40px;">Keahlian Teknis</h2>
+  <div class="skills-grid">
+    <div class="skill-card"><i class="devicon-python-plain colored"></i><p>Python</p></div>
+    <div class="skill-card"><i class="devicon-django-plain colored"></i><p>Django</p></div>
+    <div class="skill-card"><i class="devicon-flask-original"></i><p>Flask</p></div>
+    <div class="skill-card"><i class="devicon-html5-plain colored"></i><p>HTML</p></div>
+    <div class="skill-card"><i class="devicon-css3-plain colored"></i><p>CSS</p></div>
+    <div class="skill-card"><i class="devicon-javascript-plain colored"></i><p>JavaScript</p></div>
+    <div class="skill-card"><i class="devicon-tailwindcss-original colored"></i><p>Tailwind CSS</p></div>
+    <div class="skill-card"><i class="devicon-mysql-plain colored"></i><p>MySQL</p></div>
+    <div class="skill-card"><i class="devicon-git-plain colored"></i><p>Git</p></div>
+    <div class="skill-card"><i class="devicon-github-original"></i><p>GitHub</p></div>
+    <div class="skill-card"><i class="devicon-vscode-plain colored"></i><p>VS Code</p></div>
+    <div class="skill-card"><i class="devicon-canva-original colored"></i><p>Canva</p></div>
+    <div class="skill-card"><i class="devicon-figma-plain colored"></i><p>Figma</p></div>
+    <div class="skill-card"><i class="fa-solid fa-file-word" style="color:#2b579a;"></i><p>Word</p></div>
+    <div class="skill-card"><i class="fa-solid fa-file-excel" style="color:#217346;"></i><p>Excel</p></div>
+    <div class="skill-card"><i class="fa-solid fa-file-powerpoint" style="color:#d24726;"></i><p>PowerPoint</p></div>
+  </div>
+
+  <!-- ======= KEAHLIAN PERSONAL ======= -->
+  <h2 class="sub-title" style="color:#1a1a1a; margin-top:60px;">Keahlian Personal</h2>
+  <ul class="soft-skills">
+    <li><i class="fa-solid fa-user-check"></i> Teliti dan Disiplin</li>
+    <li><i class="fa-solid fa-comments"></i> Komunikatif dan Kolaboratif</li>
+    <li><i class="fa-solid fa-bolt"></i> Cepat Beradaptasi</li>
+    <li><i class="fa-solid fa-brain"></i> Problem Solving</li>
+    <li><i class="fa-solid fa-clock"></i> Manajemen Waktu</li>
+    <li><i class="fa-solid fa-users-gear"></i> Kepemimpinan dan Tanggung Jawab</li>
+  </ul>
+</section>
+
+
+<section id="certificates">
+  <p class="section__text__p1">Lihat Pencapaian Saya</p>
+  <h1 class="title">Sertifikat</h1>
+
+  <div class="certificate-container">
+
+    <!-- 1 -->
+    <article class="certificate-card">
+      <img src="./assets/coursera-google-it.png" alt="Coursera Google IT" class="certificate-img" />
+      <h2>Coursera – Google IT Support: System Administration and IT Infrastructure Services</h2>
+      <p class="certificate-desc">
+        Diterbitkan oleh Google melalui Coursera (Februari 2024). Mempelajari dasar administrasi sistem,
+        manajemen server, jaringan, serta infrastruktur TI berbasis cloud.
+      </p>
+    </article>
+
+    <!-- 2 -->
+    <article class="certificate-card">
+      <img src="./assets/dicoding-web.png" alt="Dicoding Web" class="certificate-img" />
+      <h2>Dicoding – Belajar Dasar Pemrograman Web</h2>
+      <p class="certificate-desc">
+        (6 Maret 2024) Mempelajari struktur HTML, CSS, dan pembuatan tampilan web responsif dengan standar desain modern.
+      </p>
+    </article>
+
+    <!-- 3 -->
+    <article class="certificate-card">
+      <img src="./assets/dicoding-cloud-engineer.png" alt="Dicoding Cloud Engineer" class="certificate-img" />
+      <h2>Dicoding – Menjadi Google Cloud Engineer</h2>
+      <p class="certificate-desc">
+        (16 Mei 2024) Belajar mengelola dan mengembangkan aplikasi berbasis cloud menggunakan Google Cloud
+        serta memahami deployment dan monitoring.
+      </p>
+    </article>
+
+    <!-- 4 -->
+    <article class="certificate-card">
+      <img src="./assets/dicoding-software.png" alt="Dicoding Software" class="certificate-img" />
+      <h2>Dicoding – Memulai Dasar Pemrograman untuk Menjadi Pengembang Software</h2>
+      <p class="certificate-desc">
+        (1 Juni 2024) Mempelajari logika pemrograman, struktur data, dan algoritma dasar sebagai fondasi pengembangan perangkat lunak.
+      </p>
+    </article>
+
+    <!-- 5 -->
+    <article class="certificate-card">
+      <img src="./assets/dicoding-js.png" alt="Dicoding JavaScript" class="certificate-img" />
+      <h2>Dicoding – Belajar Dasar Pemrograman JavaScript</h2>
+      <p class="certificate-desc">
+        (27 April 2024) Menguasai dasar sintaksis, OOP, functional programming, dan proses asinkron untuk pengembangan web interaktif.
+      </p>
+    </article>
+
+    <!-- 6 -->
+    <article class="certificate-card">
+      <img src="./assets/dicoding-logic.png" alt="Dicoding Logic" class="certificate-img" />
+      <h2>Dicoding – Pengenalan ke Logika Pemrograman (Programming Logic 101)</h2>
+      <p class="certificate-desc">
+        (4 Juni 2024) Mempelajari konsep algoritma, gerbang logika, dan computational thinking dalam penyelesaian masalah pemrograman.
+      </p>
+    </article>
+
+    <!-- 7 -->
+    <article class="certificate-card">
+      <img src="./assets/dicoding-git.png" alt="Dicoding Git" class="certificate-img" />
+      <h2>Dicoding – Belajar Dasar Git dengan GitHub</h2>
+      <p class="certificate-desc">
+        (8 Juli 2024) Mempelajari penggunaan Git dan GitHub untuk kolaborasi tim, branching, dan manajemen versi kode.
+      </p>
+    </article>
+
+    <!-- 8 -->
+    <article class="certificate-card">
+      <img src="./assets/dicoding-backend.png" alt="Dicoding Backend" class="certificate-img" />
+      <h2>Dicoding – Belajar Membuat Aplikasi Back-End untuk Pemula dengan Google Cloud</h2>
+      <p class="certificate-desc">
+        (9 Mei 2024) Mempelajari pembuatan RESTful API dengan Node.js dan deployment di Google Compute Engine.
+      </p>
+    </article>
+
+    <!-- 9 -->
+    <article class="certificate-card">
+      <img src="./assets/dicoding-ai.png" alt="Dicoding AI" class="certificate-img" />
+      <h2>Dicoding – Belajar Dasar Artificial Intelligence (AI)</h2>
+      <p class="certificate-desc">
+        (19 Mei 2024) Mempelajari konsep dasar AI, machine learning, dan deep learning beserta penerapannya.
+      </p>
+    </article>
+
+    <!-- 10 -->
+    <article class="certificate-card">
+      <img src="./assets/dicoding-ml-cloud.png" alt="Dicoding ML Cloud" class="certificate-img" />
+      <h2>Dicoding – Belajar Penerapan Machine Learning dengan Google Cloud</h2>
+      <p class="certificate-desc">
+        (23 Mei 2024) Mempelajari training, deployment, dan optimasi model ML menggunakan TensorFlow dan Vertex AI di Google Cloud.
+      </p>
+    </article>
+
+    <!-- 11 -->
+    <article class="certificate-card">
+      <img src="./assets/coursera-networking.png" alt="Coursera Networking" class="certificate-img" />
+      <h2>Coursera – Google IT Support: The Bits and Bytes of Computer Networking</h2>
+      <p class="certificate-desc">
+        (Februari 2024) Mempelajari konsep jaringan komputer, arsitektur TCP/IP, serta pengelolaan komunikasi data berbasis cloud.
+      </p>
+    </article>
+
+    <!-- 12 -->
+    <article class="certificate-card">
+      <img src="./assets/bangkit-award.png" alt="Bangkit Completion" class="certificate-img" />
+      <h2>Bangkit Academy 2024 Batch 1 – Certificate of Completion</h2>
+      <p class="certificate-desc">
+        Program nasional hasil kolaborasi Google, GoTo, dan Traveloka. Fokus pada pembelajaran machine learning,
+        cloud computing, dan mobile development.
+      </p>
+    </article>
+
+    <!-- 13 -->
+    <article class="certificate-card">
+      <img src="./assets/bangkit-completion.png" alt="Bangkit Award" class="certificate-img" />
+      <h2>Bangkit Academy 2024 – Best Team Award (PT Aplikanusa Lintasarta Capstone Project)</h2>
+      <p class="certificate-desc">
+        (Juli 2024) Penghargaan sebagai Tim Terbaik dalam Company Track Capstone Project Bangkit atas solusi teknologi kolaboratif yang inovatif.
+      </p>
+    </article>
+
+  </div>
+
+  <img src="./assets/arrow.png" alt="Arrow icon" class="icon arrow" onclick="location.href='./#contact'" />
+</section>
+
+<section id="contact">
+  <p class="section__text__p1">Mari Terhubung</p>
+  <h1 class="title">Hubungi Saya</h1>
+  <div class="contact-info-upper-container">
+    <div class="contact-info-container">
+      <img
+        src="./assets/email.png"
+        alt="Ikon Email"
+        class="icon contact-icon email-icon"
+      />
+      <p><a href="mailto:laodearus@gmail.com">hidayatlaodearus@gmail.com</a></p>
+    </div>
+    <div class="contact-info-container">
+      <img
+        src="./assets/linkedin.png"
+        alt="Ikon LinkedIn"
+        class="icon contact-icon"
+      />
+      <p><a href="https://www.linkedin.com/in/ldarush">LinkedIn</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <nav>
+    <div class="nav-links-container">
+      <ul class="nav-links">
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#experience">Pengalaman</a></li>
+        <li><a href="#projects">Proyek</a></li>
+        <li><a href="#skills">Keahlian</a></li>
+        <li><a href="#certificates">Sertifikat</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+    </div>
+  </nav>
+  <p>Hak Cipta &#169; 2025 La Ode Arus Hidayat. Seluruh Hak Dilindungi.</p>
+</footer>
+<script src="script.js"></script>
+  </body>
+</html>

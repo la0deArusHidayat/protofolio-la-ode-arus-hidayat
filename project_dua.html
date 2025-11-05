@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinTrack - Aplikasi Pencatatan Keuangan Pribadi</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+    * {margin: 0; padding: 0; box-sizing: border-box;}
+    body {font-family: "Poppins", sans-serif; background: #f5f5f5; color: rgb(85,85,85);}
+    html {scroll-behavior: smooth;}
+
+    nav {
+      background: white; padding: 1.5rem 5%;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      position: sticky; top: 0; z-index: 1000;
+    }
+    .nav-content {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo {font-size: 1.5rem; font-weight: 600; color: #2c3e50;}
+    .back-btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .75rem 1.5rem; background: white;
+      color: rgb(53,53,53); border: 2px solid rgb(163,163,163);
+      border-radius: 2rem; text-decoration: none; font-weight: 500;
+      transition: all 300ms ease;
+    }
+    .back-btn:hover {background: rgb(53,53,53); color: white; transform: translateX(-5px);}
+
+    .hero {
+      background: linear-gradient(135deg, #1c3b5b 0%, #1f4e79 50%, #1c3b5b 100%);
+      color: white; padding: 4rem 5%; text-align: center; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(45deg, transparent 48%, rgba(255,255,255,0.03) 50%, transparent 52%),
+                  linear-gradient(-45deg, transparent 48%, rgba(255,255,255,0.03) 50%, transparent 52%);
+      background-size: 30px 30px;
+    }
+    .hero-content {max-width: 900px; margin: 0 auto; position: relative; z-index: 1;}
+    .project-badge {
+      display: inline-block; background: rgba(255,255,255,0.15);
+      padding: .5rem 1.5rem; border-radius: 2rem;
+      font-size: .9rem; margin-bottom: 1rem; border: 1px solid rgba(255,255,255,0.2);
+    }
+    .hero h1 {font-size: 3rem; margin-bottom: 1rem;}
+    .hero p {font-size: 1.2rem; color: rgba(255,255,255,0.95); line-height: 1.6;}
+    .project-meta {
+      display: flex; justify-content: center; gap: 2rem;
+      margin-top: 2rem; flex-wrap: wrap;
+    }
+    .meta-item {
+      display: flex; align-items: center; gap: .5rem; font-size: 1rem;
+      background: rgba(255,255,255,0.1); padding: .5rem 1rem;
+      border-radius: 1rem; border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .container {max-width: 1200px; margin: 0 auto; padding: 3rem 5%;}
+    .section {
+      background: white; padding: 2.5rem; border-radius: 1rem;
+      margin-bottom: 2rem; box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+      border: 1px solid #e0e0e0;
+    }
+    .section-title {
+      font-size: 2rem; color: #2c3e50;
+      margin-bottom: 1.5rem; display: flex; align-items: center; gap: .75rem;
+    }
+
+    .tech-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1.5rem; margin-top: 1.5rem;
+    }
+    .tech-item {
+      background: linear-gradient(135deg, #ecf0f1 0%, #bdc3c7 100%);
+      padding: 1.5rem; border-radius: 1rem; text-align: center;
+      border: 1px solid #d5d8dc; transition: all 0.3s ease;
+    }
+    .tech-item:hover {
+      transform: translateY(-5px);
+      background: linear-gradient(135deg, #1f4e79 0%, #163954 100%);
+      color: white;
+    }
+
+    .gallery {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem; margin-top: 2rem; justify-content: center;
+    }
+    .gallery-item {
+      background: #fff; border-radius: 1rem; overflow: hidden;
+      border: 1px solid #e0e0e0; box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .gallery-item:hover {transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.12);}
+    .gallery-title {
+      background: #1f4e79; color: white; text-align: center;
+      font-weight: 600; font-size: 1rem; padding: 0.8rem;
+    }
+    .gallery-item img {
+      width: 100%; height: auto; display: block; object-fit: cover;
+      border-top: 1px solid #ccc;
+    }
+
+    .links-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem; margin-top: 1.5rem;
+    }
+    .link-card {
+      background: linear-gradient(135deg, #1f4e79 0%, #163954 100%);
+      padding: 2rem; border-radius: 1rem; text-align: center; color: white;
+      text-decoration: none; transition: all 300ms ease;
+    }
+    .link-card:hover {
+      transform: translateY(-5px);
+      background: linear-gradient(135deg, #163954 0%, #0f2b44 100%);
+    }
+
+    .footer-nav {text-align: center; padding: 3rem 5%;}
+    @media screen and (max-width: 768px) {.hero h1 {font-size: 2rem;}}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-content">
+      <div class="logo">Portfolio</div>
+      <a href="#" class="back-btn" onclick="history.back(); return false;">
+        <i class="fas fa-arrow-left"></i>
+        Kembali ke Portfolio
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="project-badge">💰 Web Application</span>
+      <h1>FinTrack – Aplikasi Pencatatan Keuangan Pribadi</h1>
+      <p>
+        Aplikasi web sederhana yang membantu pengguna mencatat pemasukan dan pengeluaran harian, 
+        serta menampilkan grafik keuangan interaktif agar pengguna dapat memahami kondisi finansial mereka.
+      </p>
+      <div class="project-meta">
+        <div class="meta-item"><i class="fas fa-user-graduate"></i><span>Personal Project</span></div>
+        <div class="meta-item"><i class="fas fa-laptop-code"></i><span>Web Development</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <!-- Deskripsi -->
+    <section class="section">
+      <h2 class="section-title"><i class="fas fa-info-circle"></i>Deskripsi Proyek</h2>
+      <p>
+        FinTrack dirancang sebagai aplikasi pencatatan keuangan berbasis web untuk membantu pengguna mengelola keuangan pribadi. 
+        Pengguna dapat mencatat transaksi pemasukan dan pengeluaran, serta memantau grafik keuangan secara real-time.
+        <br><br>
+        Aplikasi ini dibuat dengan framework <strong>Django (Python)</strong>, 
+        menggunakan database <strong>SQLite</strong>, dan menampilkan visualisasi data dengan <strong>Chart.js</strong>. 
+        Fokus utama proyek ini adalah tampilan yang bersih, responsif, dan mudah digunakan.
+      </p>
+    </section>
+
+    <!-- Teknologi -->
+    <section class="section">
+      <h2 class="section-title"><i class="fas fa-code"></i>Teknologi yang Digunakan</h2>
+      <div class="tech-grid">
+        <div class="tech-item"><i class="fab fa-python"></i><h3>Python</h3></div>
+        <div class="tech-item"><i class="fas fa-server"></i><h3>Django</h3></div>
+        <div class="tech-item"><i class="fab fa-html5"></i><h3>HTML</h3></div>
+        <div class="tech-item"><i class="fab fa-css3-alt"></i><h3>CSS</h3></div>
+        <div class="tech-item"><i class="fab fa-js"></i><h3>JavaScript</h3></div>
+        <div class="tech-item"><i class="fas fa-chart-bar"></i><h3>Chart.js</h3></div>
+        <div class="tech-item"><i class="fas fa-database"></i><h3>SQLite</h3></div>
+      </div>
+    </section>
+
+    <!-- Screenshot -->
+    <section class="section">
+      <h2 class="section-title"><i class="fas fa-images"></i>Preview & Screenshot</h2>
+      <div class="gallery">
+        <div class="gallery-item">
+          <h3 class="gallery-title">Dashboard Utama</h3>
+          <img src="assets/dashboard.png" alt="Dashboard Utama FinTrack" />
+        </div>
+        <div class="gallery-item">
+          <h3 class="gallery-title">Form Tambah Transaksi</h3>
+          <img src="assets/tambah-transaksi.png" alt="Form Tambah Transaksi FinTrack" />
+        </div>
+        <div class="gallery-item">
+          <h3 class="gallery-title">Grafik Keuangan</h3>
+          <img src="assets/grafik.png" alt="Grafik Keuangan FinTrack" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontribusi -->
+    <section class="section">
+      <h2 class="section-title"><i class="fas fa-user-check"></i>Peran & Kontribusi</h2>
+      <ul style="line-height: 2; font-size: 1.1rem; padding-left: 2rem;">
+        <li><strong>Perancangan Sistem:</strong> Mendesain struktur database dan alur transaksi keuangan.</li>
+        <li><strong>Pengembangan Backend:</strong> Membangun logika CRUD menggunakan Django.</li>
+        <li><strong>Desain Antarmuka:</strong> Membuat tampilan user-friendly dengan HTML, CSS, dan Bootstrap.</li>
+        <li><strong>Visualisasi Data:</strong> Mengimplementasikan Chart.js untuk menampilkan laporan keuangan.</li>
+        <li><strong>Testing:</strong> Menguji fungsionalitas dan memastikan akurasi data keuangan.</li>
+      </ul>
+    </section>
+
+    <!-- Links -->
+    <section class="section">
+      <h2 class="section-title"><i class="fas fa-link"></i>Link Eksternal</h2>
+      <div class="links-grid">
+        <a href="https://github.com/username/fintrack" class="link-card" target="_blank">
+          <i class="fab fa-github"></i>
+          <h3>GitHub Repository</h3>
+          <p>Lihat source code proyek</p>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <div class="footer-nav">
+    <a href="#" class="back-btn" onclick="history.back(); return false;">
+      <i class="fas fa-arrow-left"></i>
+      Kembali ke Portfolio
+    </a>
+  </div>
+</body>
+</html>
