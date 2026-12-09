@@ -1,103 +1,614 @@
-@media screen and (max-width: 1400px) {
-  #profile {
-    height: 83vh;
-    margin-bottom: 6rem;
-  }
-  .about-containers {
-    flex-wrap: wrap;
-  }
-  #contact,
-  #projects {
-    height: fit-content;
+/* Content-driven breakpoints; no fixed section heights. */
+@media (min-width: 1600px) {
+  .hero {
+    padding-top: 92px;
   }
 }
-
-@media screen and (max-width: 1200px) {
-  #desktop-nav {
-    display: none;
-  }
-  #hamburger-nav {
-    display: flex;
-  }
-  #experience,
-  .experience-details-container {
-    margin-top: 2rem;
-  }
-  #profile,
-  .section-container {
-    display: block;
-  }
-  .arrow {
-    display: none;
-  }
-  section,
-  .section-container {
-    height: fit-content;
-  }
-  section {
-    margin: 0 5%;
-  }
-  .section__pic-container {
-    width: 275px;
-    height: 275px;
-    margin: 0 auto 2rem;
-  }
-  .about-containers {
-    margin-top: 0;
-  }
-}
-
-@media screen and (max-width: 600px) {
-  #contact,
-  footer {
-    height: 40vh;
-  }
-  #profile {
-    height: 83vh;
-    margin-bottom: 0;
-  }
-  article {
-    font-size: 1rem;
-  }
-  footer nav {
-    height: fit-content;
-    margin-bottom: 2rem;
-  }
-  .about-containers,
-  .contact-info-upper-container,
-  .btn-container {
-    flex-wrap: wrap;
-  }
-  .contact-info-container {
-    margin: 0;
-  }
-  .contact-info-container p,
-  .nav-links li a {
-    font-size: 1rem;
-  }
-  .experience-sub-title {
-    font-size: 1.25rem;
-  }
-  .logo {
-    font-size: 1.5rem;
+@media (max-width: 1100px) {
+  .container {
+    width: calc(100% - 56px);
   }
   .nav-links {
-    flex-direction: column;
-    gap: 0.5rem;
-    text-align: center;
+    gap: 16px;
   }
-  .section__pic-container {
-    width: auto;
-    height: 46vw;
+  .brand-name {
+    display: none;
+  }
+  .hero-grid {
+    gap: 46px;
+  }
+  .hero h1 {
+    letter-spacing: -3px;
+  }
+  .portrait-stage {
+    min-height: 430px;
+  }
+  .portrait-frame {
+    width: 215px;
+  }
+  .floating-label {
+    padding: 10px 12px;
+  }
+  .label-cloud {
+    right: -12px;
+  }
+  .label-data {
+    left: -14px;
+  }
+  .about-grid {
+    gap: 45px;
+  }
+  .detail-layout {
+    gap: 36px;
+    grid-template-columns: minmax(0, 1fr) 275px;
+  }
+}
+@media (max-width: 900px) {
+  .header-inner {
+    flex-wrap: wrap;
+    padding-block: 14px;
+    min-height: 76px;
+    gap: 12px;
+  }
+  .brand-name {
+    display: inline;
+  }
+  .site-nav {
+    width: 100%;
+  }
+  .nav-links {
+    flex-wrap: wrap;
     justify-content: center;
+    gap: 5px 20px;
   }
-  .section__text__p2 {
-    font-size: 1.25rem;
+  .js .header-inner {
+    flex-wrap: nowrap;
   }
-  .title {
-    font-size: 2rem;
+  .js .site-nav {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 16px 20px;
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 16px 30px #18332d0e;
+    max-height: calc(100dvh - 95px);
+    overflow-y: auto;
   }
-  .text-container {
-    text-align: justify;
+  .js .nav-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .js .nav-links a {
+    padding: 11px 13px;
+    width: 100%;
+    min-height: 46px;
+    font-size: 14px;
+  }
+  .js .nav-links .nav-contact {
+    margin-top: 8px;
+    width: fit-content;
+    padding-inline: 20px;
+  }
+  .menu-toggle {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+  .hero {
+    padding-top: 52px;
+  }
+  .hero-grid {
+    grid-template-columns: 1.12fr 1fr;
+    gap: 30px;
+  }
+  .hero h1 {
+    font-size: clamp(2.75rem, 6vw, 3.8rem);
+    letter-spacing: -2.5px;
+  }
+  .hero-intro {
+    font-size: 14px;
+  }
+  .hero .button {
+    padding-inline: 16px;
+  }
+  .portrait-stage {
+    min-height: 390px;
+    padding-inline: 20px;
+  }
+  .portrait-frame {
+    width: 190px;
+  }
+  .floating-label {
+    gap: 7px;
+  }
+  .floating-label .label-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .floating-label strong {
+    font-size: 10px;
+  }
+  .floating-label small {
+    font-size: 9px;
+  }
+  .label-cloud {
+    top: 48px;
+    right: -10px;
+  }
+  .label-data {
+    bottom: 90px;
+    left: -10px;
+  }
+  .hero-facts {
+    gap: 18px;
+  }
+  .fact {
+    gap: 12px;
+  }
+  .fact + .fact {
+    padding-left: 18px;
+  }
+  .fact strong {
+    font-size: 28px;
+  }
+  .fact span {
+    font-size: 11px;
+  }
+  .section {
+    padding-block: 70px;
+  }
+  .section-heading {
+    gap: 25px;
+  }
+  .section-heading > p {
+    max-width: 290px;
+    font-size: 13px;
+  }
+  .about-grid {
+    gap: 36px;
+  }
+  .experience-item summary {
+    grid-template-columns: 165px 1fr 36px;
+    gap: 18px;
+  }
+  .experience-content {
+    padding-left: 183px;
+    padding-right: 54px;
+  }
+  .organization-grid {
+    gap: 14px;
+  }
+  .organization-card {
+    padding: 21px;
+  }
+  .project-body {
+    padding: 24px;
+  }
+  .project-body h3 {
+    font-size: 21px;
+  }
+  .contact-panel {
+    padding: 40px;
+    gap: 35px;
+  }
+  .detail-layout {
+    grid-template-columns: minmax(0, 1fr) 245px;
+    gap: 28px;
+  }
+  .detail-aside {
+    padding: 22px;
+  }
+}
+@media (max-width: 700px) {
+  html {
+    scroll-padding-top: 90px;
+  }
+  .container {
+    width: calc(100% - 40px);
+  }
+  .hero {
+    padding-block: 40px;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .hero h1 {
+    font-size: clamp(3rem, 10vw, 4.7rem);
+    max-width: 600px;
+  }
+  .hero-role {
+    font-size: 20px;
+  }
+  .hero-intro {
+    font-size: 15px;
+    max-width: 500px;
+  }
+  .hero .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+  .portrait-stage {
+    width: min(360px, calc(100% - 16px));
+    margin: 0 auto;
+    min-height: 405px;
+  }
+  .portrait-frame {
+    width: 205px;
+  }
+  .label-cloud {
+    top: 48px;
+    right: -8px;
+  }
+  .label-data {
+    bottom: 95px;
+    left: -8px;
+  }
+  .floating-label {
+    padding: 11px;
+    gap: 9px;
+  }
+  .floating-label strong {
+    font-size: 11px;
+  }
+  .hero-facts {
+    margin-top: 38px;
+    padding-top: 24px;
+    gap: 14px;
+  }
+  .fact {
+    display: block;
+  }
+  .fact strong {
+    font-size: 27px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .fact + .fact {
+    padding-left: 14px;
+  }
+  .fact span {
+    display: block;
+    font-size: 11px;
+  }
+  .section {
+    padding-block: 56px;
+  }
+  .section-heading {
+    display: block;
+    margin-bottom: 30px;
+  }
+  .section-heading h2 {
+    font-size: 34px;
+    letter-spacing: -1.2px;
+  }
+  .section-heading > p {
+    margin-top: 16px;
+    max-width: 460px;
+  }
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .about-copy {
+    font-size: 15px;
+  }
+  .experience-item summary {
+    grid-template-columns: minmax(0, 1fr) 36px;
+    gap: 12px 18px;
+    padding-block: 23px;
+  }
+  .experience-date {
+    grid-column: 1;
+  }
+  .experience-date span {
+    display: inline;
+    margin-left: 12px;
+  }
+  .experience-title {
+    grid-column: 1;
+  }
+  .experience-item summary > .expand-mark {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+  .experience-title h3 {
+    font-size: 20px;
+  }
+  .experience-content {
+    padding: 0 10px 25px 0;
+  }
+  .organization-grid {
+    grid-template-columns: 1fr;
+  }
+  .organization-card {
+    padding: 24px;
+  }
+  .projects-toolbar {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .project-card.featured {
+    grid-column: auto;
+    display: flex;
+  }
+  .project-cover {
+    min-height: 215px;
+    padding: 24px;
+  }
+  .cover-symbol {
+    font-size: 55px;
+  }
+  .project-body {
+    padding: 26px;
+  }
+  .project-body h3 {
+    font-size: 24px;
+  }
+  .project-other {
+    padding: 23px;
+  }
+  .other-list {
+    grid-template-columns: 1fr;
+  }
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+  .skill-card {
+    padding: 25px;
+  }
+  .award-grid {
+    grid-template-columns: 1fr;
+  }
+  .award-card {
+    padding: 24px;
+  }
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+  .cert-item h3 {
+    font-size: 14px;
+  }
+  .cert-item summary {
+    min-height: 75px;
+  }
+  .contact-panel {
+    grid-template-columns: 1fr;
+    padding: 34px 28px;
+    gap: 30px;
+  }
+  .contact-panel h2 {
+    font-size: 36px;
+  }
+  .email-link {
+    font-size: clamp(1rem, 4.8vw, 1.4rem);
+  }
+  .footer-inner {
+    flex-wrap: wrap;
+    gap: 4px 24px;
+  }
+  .detail-hero {
+    padding-block: 28px 36px;
+  }
+  .breadcrumb {
+    margin-bottom: 26px;
+    font-size: 11px;
+  }
+  .detail-hero h1 {
+    font-size: clamp(2.2rem, 7vw, 3.3rem);
+    letter-spacing: -1.5px;
+  }
+  .detail-lead {
+    font-size: 15px;
+  }
+  .detail-meta {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+  .detail-meta > div:last-child {
+    grid-column: 1 / -1;
+  }
+  .detail-cover {
+    margin-bottom: 35px;
+    min-height: 220px;
+  }
+  .detail-cover .cover-symbol {
+    font-size: clamp(3.2rem, 12vw, 5rem);
+  }
+  .detail-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-bottom: 48px;
+  }
+  .detail-content h2 {
+    font-size: 25px;
+  }
+  .detail-aside {
+    padding: 26px;
+  }
+  .next-project-inner {
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .next-project h2 {
+    font-size: 22px;
+  }
+  .detail-header .text-link {
+    font-size: 12px;
+    gap: 7px;
+  }
+}
+@media (max-width: 360px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+  .brand-name {
+    font-size: 12px;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand-mark {
+    width: 37px;
+    height: 37px;
+  }
+  .hero h1 {
+    font-size: 45px;
+  }
+  .hero-role {
+    font-size: 18px;
+  }
+  .button-row {
+    gap: 10px;
+  }
+  .hero .button {
+    padding-inline: 13px;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .project-body {
+    padding: 22px;
+  }
+  .project-body h3 {
+    font-size: 22px;
+  }
+  .contact-panel {
+    padding-inline: 23px;
+  }
+  .contact-panel h2 {
+    font-size: 31px;
+  }
+  .award-card {
+    gap: 14px;
+    padding: 20px;
+  }
+  .detail-header .brand-name {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .button:hover {
+    transform: none;
+  }
+}
+@media print {
+  :root {
+    --paper: white;
+    --ink: #111;
+    --muted: #333;
+  }
+  body {
+    font-size: 11pt;
+    background: white;
+    color: black;
+  }
+  .container {
+    width: 100%;
+  }
+  .site-header,
+  .skip-link,
+  .site-footer,
+  .project-filters,
+  .project-count,
+  .copy-email,
+  .copy-status,
+  .menu-toggle,
+  .social-row,
+  .floating-label,
+  .next-project {
+    display: none !important;
+  }
+  .hero,
+  .section,
+  .detail-hero {
+    padding-block: 20px;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr 200px;
+    gap: 30px;
+  }
+  .hero h1 {
+    font-size: 36pt;
+  }
+  .portrait-stage {
+    min-height: auto;
+    background: none;
+    width: auto;
+  }
+  .portrait-stage::before {
+    display: none;
+  }
+  .portrait-frame {
+    width: 150px;
+    transform: none;
+    box-shadow: none;
+  }
+  .hero-facts {
+    margin-top: 20px;
+  }
+  .skills-section,
+  .contact-panel {
+    background: white;
+    color: black;
+  }
+  .skills-section p,
+  .skill-list li,
+  .soft-skills li,
+  .contact-panel p,
+  .contact-links .text-link {
+    color: black;
+  }
+  .skill-card,
+  .project-card,
+  .award-card,
+  .organization-card {
+    break-inside: avoid;
+  }
+  .project-card[hidden] {
+    display: flex !important;
+  }
+  .project-cover {
+    min-height: 110px;
+  }
+  .cover-symbol {
+    font-size: 30px;
+  }
+  .detail-layout {
+    display: block;
+  }
+  .detail-aside {
+    margin-top: 20px;
+  }
+  .button {
+    color: black;
+    background: white;
+  }
+  .contact-panel {
+    padding: 20px 0;
+  }
+  .experience-content {
+    padding-left: 0;
+  }
+  .cert-grid {
+    display: block;
+  }
+  a {
+    text-decoration: none;
   }
 }
